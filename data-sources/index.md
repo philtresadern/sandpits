@@ -118,4 +118,81 @@ United Nations population estimates and projections, including UK-specific data,
 
 ---
 
-*Compiled 2026-07-22. Data source availability and URLs may change over time — verify links before relying on them for production use.*
+# UK Benefits / Social Security Claims – Data Sources
+
+A curated list of publicly available data sources for UK benefits and social security claims research (Universal Credit, State Pension, disability benefits, tax credits, and related welfare statistics). Access type notation is the same as above.
+
+## Official UK Statistics Bodies
+
+### [DWP Stat-Xplore](https://stat-xplore.dwp.gov.uk/webapi/jsf/login.xhtml)
+The Department for Work and Pensions' interactive data exploration tool for benefit claims and caseload statistics, covering Universal Credit, State Pension, PIP, Attendance Allowance, Carer's Allowance, Housing Benefit and more, broken down by geography, age, sex and other characteristics.
+**Access:** Both (interactive web download plus a free [Open Data API](https://stat-xplore.dwp.gov.uk/webapi/online-help/Open-Data-API.html) — JSON REST, requires a free API key; R client available via [`dwpstat`](https://github.com/evanodell/dwpstat))
+
+### [DWP benefit statistics (GOV.UK collection)](https://www.gov.uk/government/collections/dwp-statistical-summaries)
+GOV.UK's collection of official DWP statistical summaries and releases, including monthly/quarterly benefit statistics (e.g. "DWP benefits statistics"), housing benefit caseload statistics, and benefit cap statistics.
+**Access:** Table/Database download (CSV/XLSX/ODS)
+
+### [Claimant Count (CLA01) – ONS](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/datasets/claimantcountcla01/current)
+Monthly count of people claiming benefits principally for the reason of being unemployed (Jobseeker's Allowance plus out-of-work Universal Credit claimants), published by ONS using DWP administrative data.
+**Access:** Table/Database download (CSV/XLSX)
+
+### [Claimant Count – Nomis](https://www.nomisweb.co.uk/sources/cc)
+Local authority, parliamentary constituency and ward-level claimant count data, updated monthly, sourced from DWP administrative systems via the ONS/Nomis partnership.
+**Access:** Both (download and API — see main Nomis API above)
+
+### [Social Security Scotland – Statistics](https://www.socialsecurity.gov.scot/about-statistics)
+Official statistics and management information on devolved Scottish benefits (e.g. Scottish Child Payment, Adult Disability Payment, Pension Age Disability Payment, Scottish Welfare Fund), published quarterly.
+**Access:** Table/Database download (CSV/XLSX via [gov.scot publications](https://www.gov.scot/collections/social-security-scotland-stats-publications/))
+
+### [NISRA – Claimant Count](https://www.nisra.gov.uk/statistics/work-pay-and-benefits/claimant-count)
+Northern Ireland–specific claimant count statistics, published monthly by the Northern Ireland Statistics and Research Agency.
+**Access:** Table/Database download
+
+## Tax Credits & HMRC
+
+### [HMRC statistics (GOV.UK)](https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics)
+HMRC's official statistics hub, including Child Benefit, Child and Working Tax Credits statistics, and other benefit/credit administrative data collected by HMRC.
+**Access:** Table/Database download (CSV/XLSX)
+
+### [data.gov.uk – Tax Credits: Net payments](https://www.data.gov.uk/dataset/f3ecb942-7483-4b18-b86a-dd6fd63d2b94/tax_credits-net_payments)
+Historical monthly/annual records of tax credit net payments, hosted on the UK's central open data portal.
+**Access:** Table/Database download
+
+### [HMRC Datalab datasets: Tax credits](https://www.gov.uk/guidance/tax-credits-dataset)
+Detailed administrative tax credit award data (2008/09–2013/14) available to approved researchers via HMRC's secure Datalab environment; not open download, but documents dataset structure and access process.
+**Access:** Table/Database download (restricted — requires accreditation/secure environment access)
+
+## Survey & Microdata Sources
+
+### [Family Resources Survey (FRS) – GOV.UK](https://www.gov.uk/government/statistics/family-resources-survey-financial-year-2024-to-2025/family-resources-survey-financial-year-2024-to-2025)
+An annual continuous household survey collecting detailed information on income, benefits receipt and household circumstances for a representative sample of UK households; underpins DWP policy analysis and the Households Below Average Income (HBAI) series. Recent releases incorporate linked DWP administrative benefits data to reduce under-reporting.
+**Access:** Table/Database download (summary tables on GOV.UK; full microdata via UK Data Service, registration required)
+
+### [Households Below Average Income (HBAI) – GOV.UK](https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025/households-below-average-income-an-analysis-of-the-uk-income-distribution-fye-1995-to-fye-2025)
+Annual analysis of the UK income distribution derived from the FRS, including the proportion of households/individuals receiving income-related benefits, published back to financial year ending 1995. Also explorable via [Stat-Xplore](https://www.gov.uk/government/publications/households-below-average-income-statistics-on-stat-xplore-user-guide/households-below-average-income-statistics-on-stat-xplore-user-guide).
+**Access:** Both (download plus Stat-Xplore API)
+
+### [UK Data Service – Family Resources Survey series](https://ukdataservice.ac.uk/)
+Full FRS microdata (individual and benefit-unit level), including HBAI back series, available for research use.
+**Access:** Table/Database download (registration required)
+
+## Summary Table
+
+| Source | Coverage | Download | API |
+|---|---|---|---|
+| [DWP Stat-Xplore](https://stat-xplore.dwp.gov.uk/webapi/jsf/login.xhtml) | UK/GB, most DWP benefits | ✅ | ✅ (key required) |
+| [DWP benefit statistics (GOV.UK)](https://www.gov.uk/government/collections/dwp-statistical-summaries) | UK/GB | ✅ | — |
+| [Claimant Count (ONS, CLA01)](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/datasets/claimantcountcla01/current) | UK | ✅ | — |
+| [Claimant Count (Nomis)](https://www.nomisweb.co.uk/sources/cc) | UK, down to LA/ward level | ✅ | ✅ |
+| [Social Security Scotland Statistics](https://www.socialsecurity.gov.scot/about-statistics) | Scotland (devolved benefits) | ✅ | — |
+| [NISRA Claimant Count](https://www.nisra.gov.uk/statistics/work-pay-and-benefits/claimant-count) | Northern Ireland | ✅ | — |
+| [HMRC Statistics](https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics) | UK, tax credits/Child Benefit | ✅ | — |
+| [data.gov.uk Tax Credits: Net payments](https://www.data.gov.uk/dataset/f3ecb942-7483-4b18-b86a-dd6fd63d2b94/tax_credits-net_payments) | UK | ✅ | — |
+| [HMRC Datalab: Tax credits](https://www.gov.uk/guidance/tax-credits-dataset) | UK | ✅ (restricted) | — |
+| [Family Resources Survey](https://www.gov.uk/government/statistics/family-resources-survey-financial-year-2024-to-2025/family-resources-survey-financial-year-2024-to-2025) | UK, household survey | ✅ | — |
+| [Households Below Average Income](https://www.gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2025/households-below-average-income-an-analysis-of-the-uk-income-distribution-fye-1995-to-fye-2025) | UK | ✅ | ✅ (via Stat-Xplore) |
+| [UK Data Service FRS series](https://ukdataservice.ac.uk/) | UK, microdata | ✅ (registration) | — |
+
+---
+
+*Compiled 2026-07-22. Benefits/social security section added 2026-07-23. Data source availability and URLs may change over time — verify links before relying on them for production use.*
